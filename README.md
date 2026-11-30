@@ -119,3 +119,8 @@ Each exercise has a `README.md` with the statement and the expected output, and 
 - Exercise 1 - [Specification and design](exercises/module-015/exercise-001)
 - Exercise 2 - [Implementation](exercises/module-015/exercise-002)
 - Exercise 3 - [Tests and refinement](exercises/module-015/exercise-003)
+
+## License
+
+- The code (the `.kj` files, the data files of the solutions and the code examples in the statements) is under the [MIT License](LICENSE).
+- The text of the course (the statements, the README files and the other documents) is under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE-docs).

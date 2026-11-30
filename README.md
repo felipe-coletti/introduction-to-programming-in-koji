@@ -1,5 +1,9 @@
 # Introduction to Programming in Koji
 
+<p align="center">
+    <img src="assets/ko-course-cover.png" alt="Introduction to Programming in Koji" width="320">
+</p>
+
 Exercises to learn programming with [Koji](https://github.com/koji-language/koji), from the first program to a final project.
 
 Each exercise has a `README.md` with the statement and the expected output, and a `solution` folder.

@@ -1,4 +1,8 @@
-immut name = 'Koji'
-immut version = 2
+// One call per line.
+print('Roses are red,')
+print('Koji is new,')
+print('Its types are strong,')
+print('And its errors are few.')
 
-print(`Welcome to ${name} version ${version}`)
+// A single call, with line breaks inside the string.
+print('Roses are red,\nKoji is new,\nIts types are strong,\nAnd its errors are few.')

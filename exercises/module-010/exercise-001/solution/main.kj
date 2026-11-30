@@ -1,0 +1,39 @@
+function pairWithSum(items: int[], target: int): Option[int[]] {
+    mut left = 0
+    mut right = items.length() - 1
+
+    while (left < right) {
+        immut sum = items[left] + items[right]
+
+        if (sum == target) { return Some([items[left], items[right]]) }
+
+        if (sum < target) {
+            left += 1
+        } else {
+            right -= 1
+        }
+    }
+
+    return None
+}
+
+function isPalindrome(text: string): boolean {
+    mut left = 0
+    mut right = text.length() - 1
+
+    while (left < right) {
+        if (text[left] != text[right]) { return false }
+
+        left += 1
+        right -= 1
+    }
+
+    return true
+}
+
+immut numbers = [1, 3, 4, 6, 8, 11]
+
+print(pairWithSum(numbers, 10))
+print(pairWithSum(numbers, 100))
+print(`racecar: ${isPalindrome('racecar')}`)
+print(`koji: ${isPalindrome('koji')}`)

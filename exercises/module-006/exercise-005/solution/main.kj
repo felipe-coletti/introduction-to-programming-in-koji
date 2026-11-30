@@ -1,0 +1,26 @@
+function rectangleArea(width: decimal, height: decimal): decimal {
+    return width * height
+}
+
+function fullName(first: string, last: string): string {
+    return `${first} ${last}`
+}
+
+function clamp(value: int, low: int, high: int): int {
+    if (value < low) { return low }
+
+    if (value > high) { return high }
+
+    return value
+}
+
+function formatPrice(amount: decimal, currency: string): string {
+    return `${amount} ${currency}`
+}
+
+print(`area: ${rectangleArea(2.5, 3.0)}`)
+print(`name: ${fullName('Ada', 'Lovelace')}`)
+print(`clamp(15, 0, 10) = ${clamp(15, 0, 10)}`)
+print(`clamp(-3, 0, 10) = ${clamp(-3, 0, 10)}`)
+print(`clamp(5, 0, 10) = ${clamp(5, 0, 10)}`)
+print(`price: ${formatPrice(19.9, 'BRL')}`)

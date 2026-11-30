@@ -1,0 +1,19 @@
+for i in range(1, 4) {
+    mut row: string[] = []
+
+    for j in range(1, 4) {
+        row.push(string(i * j))
+    }
+
+    print(row.join(' '))
+}
+
+for i in range(1, 5) {
+    mut line = ''
+
+    for j in range(i) {
+        line += '*'
+    }
+
+    print(line)
+}

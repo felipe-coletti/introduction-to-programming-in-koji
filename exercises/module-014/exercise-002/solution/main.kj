@@ -1,0 +1,45 @@
+import json
+
+function summary(data: json.Json): Option[string] {
+    immut name = json.asString(json.get(data, 'name')?)?
+    immut age = json.asInt(json.get(data, 'age')?)?
+
+    return Some(`${name} is ${age} years old`)
+}
+
+immut text = '{"name": "Ana", "age": 30, "languages": ["Koji", "Python"]}'
+
+match (json.parse(text)) {
+    Ok(data) => {
+        match (summary(data)) {
+            Some(line) => print(line)
+            None => print('missing name or age')
+        }
+
+        match (json.get(data, 'languages')) {
+            Some(Array(items)) => {
+                for item in items {
+                    match (json.asString(item)) {
+                        Some(language) => print(`knows ${language}`)
+                        None => print('a language that is not a string')
+                    }
+                }
+            }
+            _ => print('no list of languages')
+        }
+    }
+    Err(error) => print(`invalid JSON: ${error}`)
+}
+
+immut fields: json.JsonObject = [
+    'name': json.String('Bia'),
+    'active': json.Bool(true),
+    'score': json.Decimal(9.5)
+]
+
+print(json.stringify(json.Object(fields)))
+
+match (json.parse('{oops')) {
+    Ok(_) => print('valid JSON')
+    Err(error) => print(`invalid JSON: ${error}`)
+}

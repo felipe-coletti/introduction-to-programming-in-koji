@@ -1,0 +1,26 @@
+function dayName(day: int): string {
+    match (day) {
+        1 => 'Sunday'
+        2 => 'Monday'
+        3 => 'Tuesday'
+        4 => 'Wednesday'
+        5 => 'Thursday'
+        6 => 'Friday'
+        7 => 'Saturday'
+        _ => 'invalid day'
+    }
+}
+
+function command(text: string): string {
+    match (text) {
+        'start' => 'starting...'
+        'stop' => 'stopping...'
+        _ => 'unknown command'
+    }
+}
+
+print(dayName(1))
+print(dayName(4))
+print(dayName(9))
+print(command('start'))
+print(command('jump'))

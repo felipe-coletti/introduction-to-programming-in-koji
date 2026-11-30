@@ -1,0 +1,12 @@
+function describe(text: string): string {
+    match (int(text)) {
+        Ok(n) if (n < 0) => `${n} is negative`
+        Ok(n) => `${n} doubled is ${n * 2}`
+        Err(InvalidNumber(given)) => `'${given}' is not a number`
+        Err(OutOfRange(given)) => `'${given}' is too large`
+    }
+}
+
+for text in ['42', '-5', 'abc', '99999999999999999999'] {
+    print(describe(text))
+}

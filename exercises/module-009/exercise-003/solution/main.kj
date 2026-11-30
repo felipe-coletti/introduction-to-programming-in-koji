@@ -1,0 +1,23 @@
+function insertionSort(items: int[]): int[] {
+    mut result = items
+
+    for i in range(1, result.length()) {
+        immut current = result[i]
+        mut j = i - 1
+
+        while (j >= 0) {
+            if (result[j] <= current) { break }
+
+            result[j + 1] = result[j]
+            j -= 1
+        }
+
+        result[j + 1] = current
+
+        print(result)
+    }
+
+    return result
+}
+
+print(`sorted: ${insertionSort([5, 2, 9, 1, 5, 6])}`)

@@ -1,0 +1,25 @@
+import task
+
+immut messages: task.Channel[string] = task.channel(2)
+
+task.group((tasks) => {
+    tasks.spawn(() => {
+        for text in ['first', 'second', 'third'] {
+            print(`sending ${text}`)
+            messages.send(text)
+        }
+
+        messages.close()
+    })
+
+    tasks.spawn(() => {
+        while (true) {
+            match (messages.receive()) {
+                Some(text) => print(`received ${text}`)
+                None => break
+            }
+        }
+    })
+})
+
+print('done')

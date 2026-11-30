@@ -1,0 +1,13 @@
+function fibonacci(n: int): int {
+    if (n < 2) { return n }
+
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+mut numbers: string[] = []
+
+for n in range(10) {
+    numbers.push(string(fibonacci(n)))
+}
+
+print(numbers.join(' '))

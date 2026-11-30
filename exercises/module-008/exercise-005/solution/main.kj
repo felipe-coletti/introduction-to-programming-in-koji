@@ -1,0 +1,28 @@
+mut grades: Map[string, int[]] = ['Ana': [9, 8, 10], 'Bia': [7, 6, 8]]
+
+grades['Caio'] = [10, 9]
+
+for name in grades {
+    immut scores = grades[name]
+    mut total = 0
+
+    for score in scores {
+        total += score
+    }
+
+    print(`${name}: ${scores} -> average ${decimal(total) / scores.length()}`)
+}
+
+immut matrix = [[1, 2, 3], [4, 5, 6]]
+
+print(matrix[1][2])
+
+for i in range(matrix.length()) {
+    mut total = 0
+
+    for value in matrix[i] {
+        total += value
+    }
+
+    print(`row ${i}: ${total}`)
+}

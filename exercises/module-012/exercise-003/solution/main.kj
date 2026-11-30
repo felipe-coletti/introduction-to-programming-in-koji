@@ -1,0 +1,35 @@
+type Shape = {
+    Circle(radius: decimal)
+    Rectangle(width: decimal, height: decimal)
+    Square(side: decimal)
+}
+
+function Shape.name(self): string {
+    return match (self) {
+        Circle(_) => 'circle'
+        Rectangle(_, _) => 'rectangle'
+        Square(_) => 'square'
+    }
+}
+
+function Shape.area(self): decimal {
+    return match (self) {
+        Circle(radius) => 3.14 * radius * radius
+        Rectangle(width, height) => width * height
+        Square(side) => side * side
+    }
+}
+
+function Shape.perimeter(self): decimal {
+    return match (self) {
+        Circle(radius) => 2 * 3.14 * radius
+        Rectangle(width, height) => 2 * (width + height)
+        Square(side) => 4 * side
+    }
+}
+
+immut shapes: Shape[] = [Circle(2.0), Rectangle(3.0, 4.0), Square(2.0)]
+
+for shape in shapes {
+    print(`${shape.name()}: area ${shape.area()}, perimeter ${shape.perimeter()}`)
+}

@@ -1,0 +1,22 @@
+immut users = ['Ana', 'Bia', 'Caio']
+
+match (users.indexOf('Bia')) {
+    Some(position) => print(`Bia is at position ${position}`)
+    None => print('Bia was not found')
+}
+
+match (users.indexOf('Duda')) {
+    Some(position) => print(`Duda is at position ${position}`)
+    None => print('Duda was not found')
+}
+
+immut caio = users.indexOf('Caio')
+
+if (caio is Some) {
+    print(`Caio is at position ${caio.value}`)
+}
+
+match (input('What is your name? ')) {
+    Some(name) => print(`Hello, ${name}!`)
+    None => print('No name given')
+}

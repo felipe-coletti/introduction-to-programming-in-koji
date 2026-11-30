@@ -1,0 +1,41 @@
+import task
+
+immut numbers: task.Channel[int] = task.channel(5)
+immut squares: task.Channel[int] = task.channel(5)
+
+immut total = task.group((tasks) => {
+    // Stage 1: produce the numbers.
+    tasks.spawn(() => {
+        for n in range(1, 11) {
+            numbers.send(n)
+        }
+
+        numbers.close()
+    })
+
+    // Stage 2: square them.
+    tasks.spawn(() => {
+        while (true) {
+            match (numbers.receive()) {
+                Some(n) => squares.send(n * n)
+                None => break
+            }
+        }
+
+        squares.close()
+    })
+
+    // Stage 3: add the squares.
+    mut sum = 0
+
+    while (true) {
+        match (squares.receive()) {
+            Some(square) => sum += square
+            None => break
+        }
+    }
+
+    return sum
+})
+
+print(`sum of squares from 1 to 10: ${total}`)

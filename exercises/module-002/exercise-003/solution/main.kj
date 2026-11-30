@@ -1,0 +1,14 @@
+match (int('42')) {
+    Ok(number) => print(number + 1)
+    Err(error) => print(error)
+}
+
+match (int('forty-two')) {
+    Ok(number) => print(number + 1)
+    Err(error) => print(error)
+}
+
+print(string(7) + '7')
+print(int(3.9))
+print(decimal(7) / 2)
+print(7 / 2)

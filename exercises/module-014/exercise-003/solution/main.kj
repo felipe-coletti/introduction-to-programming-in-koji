@@ -1,0 +1,23 @@
+import http
+
+match (http.get('https://example.com')) {
+    Ok(response) => {
+        print(`status: ${response.status}`)
+
+        match (response.headers.get('content-type')) {
+            Some(kind) => print(`content-type: ${kind}`)
+            None => print('no content-type')
+        }
+
+        print(`has title: ${'Example Domain' in response.body}`)
+    }
+    Err(ConnectionFailed(url, message)) => print(`cannot reach ${url}: ${message}`)
+    Err(Tls(url, message)) => print(`secure connection to ${url} failed: ${message}`)
+    Err(error) => print(error)
+}
+
+match (http.get('not a url')) {
+    Ok(response) => print(`status: ${response.status}`)
+    Err(InvalidUrl(url)) => print(`invalid URL: ${url}`)
+    Err(error) => print(error)
+}

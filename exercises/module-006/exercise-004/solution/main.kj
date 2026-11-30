@@ -1,0 +1,35 @@
+/*
+With references, `copy` and `a` would be the same list: changing one would change the other, and
+`withItem` would also change `original`. In Koji each variable has its own value.
+*/
+
+function withItem(items: string[], item: string): string[] {
+    mut copy = items
+
+    copy.push(item)
+
+    return copy
+}
+
+function addItem(mut items: string[], item: string) {
+    items.push(item)
+}
+
+immut original = ['milk', 'eggs']
+immut updated = withItem(original, 'bread')
+
+print(original)
+print(updated)
+
+mut cart = ['apples']
+
+addItem(mut cart, 'pears')
+
+print(cart)
+
+immut a = [1, 2, 3]
+mut copy = a
+
+copy[0] = 99
+
+print(a, copy)

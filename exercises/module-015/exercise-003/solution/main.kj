@@ -1,0 +1,24 @@
+import system
+import { loadGradebook, report, countApproved } from 'gradebook.kj'
+
+immut args = system.args()
+immut path = if (args.length() > 0) { args[0] } else { 'students.json' }
+
+match (loadGradebook(path)) {
+    Ok(book) => {
+        immut lines = report(book)
+
+        print(`Gradebook (passing average: ${book.passingAverage})`)
+
+        for line in lines {
+            print(line)
+        }
+
+        print(`approved: ${countApproved(lines)} of ${lines.length()}`)
+    }
+    Err(error) => {
+        printError(error)
+
+        system.exit(1)
+    }
+}

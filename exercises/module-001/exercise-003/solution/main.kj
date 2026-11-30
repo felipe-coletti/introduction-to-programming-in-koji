@@ -1,7 +1,2 @@
-immut greeting = 'Hello'
-mut count = 0
-
-count += 1
-
-print(greeting)
-print(count)
+print('Koji', 2026, 0.5, true)
+print('Total:', 3, 'items')

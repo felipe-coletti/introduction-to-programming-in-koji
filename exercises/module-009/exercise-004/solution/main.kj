@@ -1,0 +1,31 @@
+function indexOfSmallest(items: int[], start: int): int {
+    mut smallest = start
+
+    for i in range(start + 1, items.length()) {
+        if (items[i] < items[smallest]) {
+            smallest = i
+        }
+    }
+
+    return smallest
+}
+
+function selectionSort(items: int[]): int[] {
+    mut result = items
+
+    for i in range(result.length()) {
+        immut smallest = indexOfSmallest(result, i)
+        immut temporary = result[i]
+
+        result[i] = result[smallest]
+        result[smallest] = temporary
+    }
+
+    return result
+}
+
+immut numbers = [5, 2, 9, 1, 5, 6]
+
+print(`smallest from 0: ${indexOfSmallest(numbers, 0)}`)
+print(`smallest from 4: ${indexOfSmallest(numbers, 4)}`)
+print(selectionSort(numbers))

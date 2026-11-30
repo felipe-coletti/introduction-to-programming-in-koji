@@ -1,13 +1,21 @@
-# Exercise 4 - String interpolation
+# Exercise 4 - Multiple lines of output
 
-Write a program that:
+Every call to `print` ends with a line break. A string can also contain line breaks, written as `\n`.
 
-- Declares a variable name with the value 'Koji'.
-- Declares a variable version with the value 2.
-- Prints a single line using string interpolation.
+Write a program that prints the poem below twice:
+
+- The first time, with one `print` call per line.
+- The second time, with a single `print` call and `\n` between the lines.
 
 Expected output:
 
 ```
-Welcome to Koji version 2
+Roses are red,
+Koji is new,
+Its types are strong,
+And its errors are few.
+Roses are red,
+Koji is new,
+Its types are strong,
+And its errors are few.
 ```

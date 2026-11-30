@@ -1,0 +1,29 @@
+function makeChange(amount: int, coins: int[]): int[] {
+    mut rest = amount
+    mut counts: int[] = []
+
+    for coin in coins {
+        counts.push(rest / coin)
+
+        rest = rest % coin
+    }
+
+    return counts
+}
+
+function total(counts: int[]): int {
+    return counts.reduce(0, (sum, count) => sum + count)
+}
+
+immut coins = [25, 10, 5, 1]
+immut change = makeChange(68, coins)
+
+for i in range(coins.length()) {
+    print(`${coins[i]} x ${change[i]}`)
+}
+
+print(`total: ${total(change)} coins`)
+
+immut odd = [4, 3, 1]
+
+print(`${odd} for 6: ${total(makeChange(6, odd))} coins (the best is 2: 3 + 3)`)

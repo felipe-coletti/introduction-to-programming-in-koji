@@ -1,0 +1,23 @@
+type Size = {
+    Small
+    Medium
+    Large
+}
+
+type Payment = {
+    Cash
+    Card(lastDigits: string)
+    Pix(key: string)
+}
+
+immut size: Size = Medium
+immut payments: Payment[] = [Cash, Card('4242'), Pix('ana@example.com')]
+
+print(size)
+print(payments)
+
+for payment in payments {
+    if (payment is Card) {
+        print(`card ending in ${payment.lastDigits}`)
+    }
+}

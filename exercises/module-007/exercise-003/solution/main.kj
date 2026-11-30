@@ -1,0 +1,32 @@
+function sum(items: int[]): int {
+    if (items.length() == 0) { return 0 }
+
+    return items[0] + sum(items[1..])
+}
+
+function count(items: int[]): int {
+    if (items.length() == 0) { return 0 }
+
+    return 1 + count(items[1..])
+}
+
+function largest(items: int[]): int {
+    if (items.length() == 1) { return items[0] }
+
+    immut rest = largest(items[1..])
+
+    return if (items[0] > rest) { items[0] } else { rest }
+}
+
+function reverse(items: int[]): int[] {
+    if (items.length() <= 1) { return items }
+
+    return reverse(items[1..]) + [items[0]]
+}
+
+immut numbers = [3, 1, 4, 1, 5]
+
+print(`sum: ${sum(numbers)}`)
+print(`count: ${count(numbers)}`)
+print(`largest: ${largest(numbers)}`)
+print(`reverse: ${reverse(numbers)}`)

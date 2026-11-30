@@ -1,0 +1,33 @@
+/*
+The value is inside the Ok: to get it, the program must match the Result (or use ?), and a match must
+handle every variant, Err included. There is no way to read the value and forget about the error.
+*/
+
+import math
+
+match (math.sqrt(16)) {
+    Ok(root) => print(root)
+    Err(error) => print(error)
+}
+
+match (math.sqrt(-1)) {
+    Ok(root) => print(root)
+    Err(Complex) => print('-1 has no real square root')
+    Err(error) => print(error)
+}
+
+function divide(a: int, b: int): Result[int, string] {
+    if (b == 0) { return Err('division by zero') }
+
+    return Ok(a / b)
+}
+
+match (divide(10, 2)) {
+    Ok(value) => print(`10 / 2 = ${value}`)
+    Err(message) => print(`cannot divide: ${message}`)
+}
+
+match (divide(1, 0)) {
+    Ok(value) => print(`1 / 0 = ${value}`)
+    Err(message) => print(`cannot divide: ${message}`)
+}

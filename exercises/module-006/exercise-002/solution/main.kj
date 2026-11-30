@@ -1,0 +1,17 @@
+function square(n: int): int {
+    return n * n
+}
+
+function toFahrenheit(celsius: decimal): decimal {
+    return celsius * 9 / 5 + 32
+}
+
+function isEven(n: int): boolean {
+    return n % 2 == 0
+}
+
+print(`square(4) = ${square(4)}`)
+print(`100 C = ${toFahrenheit(100)} F`)
+print(`36.6 C = ${toFahrenheit(36.6)} F`)
+print(`isEven(7) = ${isEven(7)}`)
+print(`isEven(10) = ${isEven(10)}`)

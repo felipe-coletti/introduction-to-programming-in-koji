@@ -1,0 +1,9 @@
+{
+    "passingAverage": 6.0,
+    "students": [
+        { "name": "Ana", "grades": [9.5, 8.0, 10.0] },
+        { "name": "Bruno", "grades": [5.0, 6.5, 4.5] },
+        { "name": "Carla", "grades": [7.0, 7.5, 6.0] },
+        { "name": "Davi", "grades": [] }
+    ]
+}

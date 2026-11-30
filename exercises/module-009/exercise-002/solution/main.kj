@@ -1,0 +1,20 @@
+function bubbleSortRecursive(mut items: int[], n: int) {
+    if (n <= 1) { return }
+
+    for j in range(n - 1) {
+        if (items[j] > items[j + 1]) {
+            immut temporary = items[j]
+
+            items[j] = items[j + 1]
+            items[j + 1] = temporary
+        }
+    }
+
+    bubbleSortRecursive(mut items, n - 1)
+}
+
+mut numbers = [5, 2, 9, 1, 5, 6]
+
+bubbleSortRecursive(mut numbers, numbers.length())
+
+print(numbers)

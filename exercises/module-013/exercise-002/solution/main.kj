@@ -1,0 +1,39 @@
+import task
+
+function sumRange(start: int, end: int): int {
+    mut total = 0
+
+    for n in range(start, end) {
+        total += n
+    }
+
+    return total
+}
+
+immut squares = task.group((tasks) => {
+    mut running: task.Task[int][] = []
+
+    for n in range(1, 6) {
+        running.push(tasks.spawn(() => n * n))
+    }
+
+    mut results: int[] = []
+
+    for t in running {
+        results.push(t.wait())
+    }
+
+    return results
+})
+
+print(squares)
+
+immut parts = task.all([
+    () => sumRange(1, 251),
+    () => sumRange(251, 501),
+    () => sumRange(501, 751),
+    () => sumRange(751, 1001)
+])
+
+print(parts)
+print(parts.reduce(0, (sum, part) => sum + part))

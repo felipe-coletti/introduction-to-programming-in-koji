@@ -1,0 +1,246 @@
+import file
+import json
+import math
+
+// A student and the grades they got, from 0 to 10.
+export type Student = {
+    name: string
+    grades: decimal[]
+}
+
+// The data of the file: the average a student needs to pass, and the students.
+export type Gradebook = {
+    passingAverage: decimal
+    students: Student[]
+}
+
+export type Status = {
+    Approved
+    Failed
+    NoGrades
+}
+
+// One line of the report.
+export type ReportLine = {
+    name: string
+    average: Option[decimal]
+    status: Status
+}
+
+// Everything that can go wrong while loading a gradebook.
+export type GradebookError = {
+    File(error: file.FileError)
+    Json(error: json.JsonError)
+    InvalidFormat(message: string)
+}
+
+function Status.display(self): string {
+    return match (self) {
+        Approved => 'approved'
+        Failed => 'failed'
+        NoGrades => 'no grades'
+    }
+}
+
+function ReportLine.display(self): string {
+    return match (self.average) {
+        Some(value) => `${self.name}: ${roundTo1(value)} (${self.status})`
+        None => `${self.name}: no grades`
+    }
+}
+
+function GradebookError.display(self): string {
+    return match (self) {
+        File(error) => `cannot read the gradebook: ${error}`
+        Json(error) => `the gradebook is not valid JSON: ${error}`
+        InvalidFormat(message) => `invalid gradebook: ${message}`
+    }
+}
+
+// The average of the grades, or None when there are none.
+export function average(grades: decimal[]): Option[decimal] {
+    if (grades.length() == 0) { return None }
+
+    immut total = grades.reduce(0.0, (sum, grade) => sum + grade)
+
+    return Some(total / grades.length())
+}
+
+export function statusOf(average: Option[decimal], passing: decimal): Status {
+    return match (average) {
+        Some(value) if (value >= passing) => Approved
+        Some(_) => Failed
+        None => NoGrades
+    }
+}
+
+// The value rounded to one decimal place.
+export function roundTo1(value: decimal): decimal {
+    return decimal(math.round(value * 10)) / 10
+}
+
+// The value of an Option, or an InvalidFormat error with the message.
+function required[T](value: Option[T], message: string): Result[T, GradebookError] {
+    return match (value) {
+        Some(found) => Ok(found)
+        None => Err(InvalidFormat(message))
+    }
+}
+
+function asArray(value: json.Json): Option[json.Json[]] {
+    return match (value) {
+        Array(items) => Some(items)
+        _ => None
+    }
+}
+
+function parseStudent(item: json.Json): Result[Student, GradebookError] {
+    immut nameValue = required(json.get(item, 'name'), "a student has no 'name'")?
+    immut name = required(json.asString(nameValue), "a student's 'name' is not text")?
+    immut gradesValue = required(json.get(item, 'grades'), `${name} has no 'grades'`)?
+    immut gradeValues = required(asArray(gradesValue), `the grades of ${name} are not a list`)?
+    mut grades: decimal[] = []
+
+    for value in gradeValues {
+        grades.push(required(json.asDecimal(value), `a grade of ${name} is not a number`)?)
+    }
+
+    return Ok({ name: name, grades: grades })
+}
+
+// Reads the JSON text of a gradebook, checking every field.
+export function parseGradebook(text: string): Result[Gradebook, GradebookError] {
+    immut data = json.parse(text)?
+    immut passingValue = required(json.get(data, 'passingAverage'), "missing 'passingAverage'")?
+    immut passing = required(json.asDecimal(passingValue), "'passingAverage' is not a number")?
+    immut studentsValue = required(json.get(data, 'students'), "missing 'students'")?
+    immut items = required(asArray(studentsValue), "'students' is not a list")?
+    mut students: Student[] = []
+
+    for item in items {
+        students.push(parseStudent(item)?)
+    }
+
+    return Ok({ passingAverage: passing, students: students })
+}
+
+// Reads the file at `path` and parses it.
+export function loadGradebook(path: string): Result[Gradebook, GradebookError] {
+    immut f = file.open(path, file.Read)?
+    immut text = f.read()?
+
+    return parseGradebook(text)
+}
+
+// The value used to sort the report: students without grades go last.
+function sortKey(line: ReportLine): decimal {
+    return match (line.average) {
+        Some(value) => value
+        None => -1.0
+    }
+}
+
+// One line per student, from the highest average to the lowest.
+export function report(book: Gradebook): ReportLine[] {
+    mut lines: ReportLine[] = []
+
+    for student in book.students {
+        immut studentAverage = average(student.grades)
+
+        lines.push({
+            name: student.name,
+            average: studentAverage,
+            status: statusOf(studentAverage, book.passingAverage)
+        })
+    }
+
+    lines.sortBy((a, b) => sortKey(a) > sortKey(b))
+
+    return lines
+}
+
+export function countApproved(lines: ReportLine[]): int {
+    return lines.filter((line) => line.status is Approved).length()
+}
+
+test 'average of grades' {
+    assert(average([8.0, 9.0, 10.0]) == Some(9.0))
+    assert(average([5.5]) == Some(5.5))
+}
+
+test 'no grades, no average' {
+    immut none: decimal[] = []
+
+    assert(average(none) == None)
+}
+
+test 'status depends on the passing average' {
+    assert(statusOf(Some(6.0), 6.0) == Approved, 'the passing average itself passes')
+    assert(statusOf(Some(5.99), 6.0) == Failed)
+    assert(statusOf(None, 6.0) == NoGrades)
+}
+
+test 'rounding to one decimal place' {
+    assert(roundTo1(9.1666) == 9.2)
+    assert(roundTo1(5.3333) == 5.3)
+    assert(roundTo1(7.0) == 7.0)
+}
+
+test 'parsing a valid gradebook' {
+    immut text = '{"passingAverage": 7, "students": [{"name": "Ana", "grades": [10, 8.5]}]}'
+
+    match (parseGradebook(text)) {
+        Ok(book) => {
+            assert(book.passingAverage == 7.0)
+            assert(book.students.length() == 1)
+            assert(book.students[0].name == 'Ana')
+            assert(book.students[0].grades == [10.0, 8.5])
+        }
+        Err(error) => panic(`unexpected error: ${error}`)
+    }
+}
+
+test 'invalid JSON is an error, not a panic' {
+    assert(parseGradebook('{oops') is Err)
+}
+
+test 'a grade that is not a number is reported' {
+    immut text = '{"passingAverage": 6, "students": [{"name": "Ana", "grades": ["ten"]}]}'
+
+    match (parseGradebook(text)) {
+        Err(InvalidFormat(message)) => assert(message == 'a grade of Ana is not a number')
+        _ => panic('expected an InvalidFormat error')
+    }
+}
+
+test 'missing fields are reported' {
+    match (parseGradebook('{"students": []}')) {
+        Err(InvalidFormat(message)) => assert(message == "missing 'passingAverage'")
+        _ => panic('expected an InvalidFormat error')
+    }
+}
+
+test 'a missing file is a File error' {
+    match (loadGradebook('does-not-exist.json')) {
+        Err(File(_)) => {}
+        _ => panic('expected a File error')
+    }
+}
+
+test 'the report is sorted, with no grades last' {
+    immut book: Gradebook = {
+        passingAverage: 6.0,
+        students: [
+            { name: 'Low', grades: [2.0] },
+            { name: 'Empty', grades: [] },
+            { name: 'High', grades: [9.0, 10.0] }
+        ]
+    }
+
+    immut lines = report(book)
+
+    assert(lines.map((line) => line.name) == ['High', 'Low', 'Empty'])
+    assert(countApproved(lines) == 1)
+    assert(lines[0].display() == 'High: 9.5 (approved)')
+    assert(lines[2].display() == 'Empty: no grades')
+}

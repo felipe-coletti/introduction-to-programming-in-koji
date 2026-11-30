@@ -1,0 +1,13 @@
+immut a = 10
+immut b = 20
+
+print('10 == 20:', a == b)
+print('10 != 20:', a != b)
+print('10 < 20:', a < b)
+print('10 > 20:', a > b)
+print('10 <= 10:', a <= a)
+print('10 >= 20:', a >= b)
+print("'koji' == 'koji':", 'koji' == 'koji')
+print('[1, 2] == [1, 2]:', [1, 2] == [1, 2])
+print("'a' in 'banana':", 'a' in 'banana')
+print('4 in [1, 2, 3]:', 4 in [1, 2, 3])

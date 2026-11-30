@@ -1,0 +1,51 @@
+import file
+import json
+
+// A student and the grades they got, from 0 to 10.
+export type Student = {
+    name: string
+    grades: decimal[]
+}
+
+// The data of the file: the average a student needs to pass, and the students.
+export type Gradebook = {
+    passingAverage: decimal
+    students: Student[]
+}
+
+export type Status = {
+    Approved
+    Failed
+    NoGrades
+}
+
+// One line of the report.
+export type ReportLine = {
+    name: string
+    average: Option[decimal]
+    status: Status
+}
+
+// Everything that can go wrong while loading a gradebook.
+export type GradebookError = {
+    File(error: file.FileError)
+    Json(error: json.JsonError)
+    InvalidFormat(message: string)
+}
+
+/*
+Functions (written in the next exercise):
+
+- average(grades: decimal[]): Option[decimal]
+    The average of the grades, or None when there are none.
+- statusOf(average: Option[decimal], passing: decimal): Status
+- roundTo1(value: decimal): decimal
+    The value rounded to one decimal place, for the report.
+- parseGradebook(text: string): Result[Gradebook, GradebookError]
+    Reads the JSON text, checking every field.
+- loadGradebook(path: string): Result[Gradebook, GradebookError]
+    Reads the file and parses it.
+- report(book: Gradebook): ReportLine[]
+    One line per student, sorted by average.
+- countApproved(lines: ReportLine[]): int
+*/

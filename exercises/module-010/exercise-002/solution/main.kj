@@ -1,0 +1,25 @@
+function maxWindowSum(items: int[], size: int): int {
+    mut sum = 0
+
+    for i in range(size) {
+        sum += items[i]
+    }
+
+    mut best = sum
+
+    for i in range(size, items.length()) {
+        sum += items[i] - items[i - size]
+
+        if (sum > best) {
+            best = sum
+        }
+    }
+
+    return best
+}
+
+immut numbers = [2, 1, 5, 1, 3, 2]
+
+print(`size 3: ${maxWindowSum(numbers, 3)}`)
+print(`size 2: ${maxWindowSum(numbers, 2)}`)
+print(`size 1: ${maxWindowSum(numbers, 1)}`)

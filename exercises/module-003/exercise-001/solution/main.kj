@@ -1,0 +1,12 @@
+immut a = 17
+immut b = 5
+immut c = -17
+
+print(`${a} + ${b} = ${a + b}`)
+print(`${a} - ${b} = ${a - b}`)
+print(`${a} * ${b} = ${a * b}`)
+print(`${a} / ${b} = ${a / b}`)
+print(`${a} % ${b} = ${a % b}`)
+print(`${a} ** ${b} = ${a ** b}`)
+print(`${c} / ${b} = ${c / b}`)
+print(`${c} % ${b} = ${c % b}`)

@@ -1,0 +1,37 @@
+function permute(items: string[], mut current: string[], mut used: boolean[], mut results: string[]) {
+    if (current.length() == items.length()) {
+        results.push(current.join(''))
+
+        return
+    }
+
+    for i in range(items.length()) {
+        if (used[i]) { continue }
+
+        // Choose.
+        used[i] = true
+
+        current.push(items[i])
+
+        // Explore.
+        permute(items, mut current, mut used, mut results)
+
+        // Undo.
+        current.pop()
+
+        used[i] = false
+    }
+}
+
+immut letters = ['a', 'b', 'c']
+mut current: string[] = []
+mut used = [false, false, false]
+mut results: string[] = []
+
+permute(letters, mut current, mut used, mut results)
+
+for permutation in results {
+    print(permutation)
+}
+
+print(`${results.length()} permutations`)

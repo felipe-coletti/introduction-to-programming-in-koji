@@ -1,0 +1,89 @@
+type Product = {
+    name: string
+    price: decimal
+}
+
+type OrderItem = {
+    product: Product
+    quantity: int
+}
+
+type OrderStatus = {
+    Pending
+    Paid
+    Shipped(trackingCode: string)
+    Cancelled(reason: string)
+}
+
+type Order = {
+    id: int
+    items: OrderItem[]
+    status: OrderStatus
+}
+
+function OrderStatus.display(self): string {
+    return match (self) {
+        Pending => 'pending'
+        Paid => 'paid'
+        Shipped(code) => `shipped (${code})`
+        Cancelled(reason) => `cancelled: ${reason}`
+    }
+}
+
+function Order.total(self): decimal {
+    mut total = 0.0
+
+    for item in self.items {
+        total += item.product.price * item.quantity
+    }
+
+    return total
+}
+
+function Order.pay(mut self): Result[void, string] {
+    if (not (self.status is Pending)) {
+        return Err(`order ${self.id} is ${self.status}, not pending`)
+    }
+
+    self.status = Paid
+
+    return Ok()
+}
+
+function Order.ship(mut self, trackingCode: string): Result[void, string] {
+    if (not (self.status is Paid)) {
+        return Err(`order ${self.id} has not been paid`)
+    }
+
+    self.status = Shipped(trackingCode)
+
+    return Ok()
+}
+
+immut notebook: Product = { name: 'Notebook', price: 25.5 }
+immut pen: Product = { name: 'Pen', price: 3.25 }
+
+mut order: Order = {
+    id: 1,
+    items: [{ product: notebook, quantity: 2 }, { product: pen, quantity: 4 }],
+    status: Pending
+}
+
+print(`order ${order.id}: ${order.items.length()} items, total ${order.total()}`)
+
+match (order.ship('BR123')) {
+    Ok(_) => print(`order ${order.id} shipped`)
+    Err(message) => print(`cannot ship: ${message}`)
+}
+
+match (order.pay()) {
+    Ok(_) => print(`order ${order.id} paid`)
+    Err(message) => print(`cannot pay: ${message}`)
+}
+
+match (order.ship('BR123')) {
+    Ok(_) => print(`order ${order.id} shipped`)
+    Err(message) => print(`cannot ship: ${message}`)
+}
+
+print(`status: ${order.status}`)

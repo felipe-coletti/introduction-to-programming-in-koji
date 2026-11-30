@@ -1,0 +1,11 @@
+immut taxRate = 0.1
+mut total = 0.0
+
+total += 20.0
+total += 30.0
+
+print(total)
+
+total = total + total * taxRate
+
+print(total)

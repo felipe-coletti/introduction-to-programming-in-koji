@@ -1,0 +1,25 @@
+function dayType(day: int): string {
+    match (day) {
+        d if (d == 1 or d == 7) => 'weekend'
+        d if (d >= 2 and d <= 6) => 'weekday'
+        _ => 'invalid'
+    }
+}
+
+function grade(score: int): string {
+    match (score) {
+        s if (s >= 90) => 'A'
+        s if (s >= 80) => 'B'
+        s if (s >= 70) => 'C'
+        _ => 'F'
+    }
+}
+
+print(`1: ${dayType(1)}`)
+print(`3: ${dayType(3)}`)
+print(`7: ${dayType(7)}`)
+print(`8: ${dayType(8)}`)
+print(`95: ${grade(95)}`)
+print(`82: ${grade(82)}`)
+print(`71: ${grade(71)}`)
+print(`40: ${grade(40)}`)

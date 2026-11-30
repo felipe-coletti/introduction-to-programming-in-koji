@@ -1,0 +1,44 @@
+function fizzBuzz(n: int): string {
+    match (n) {
+        x if (x % 15 == 0) => 'FizzBuzz'
+        x if (x % 3 == 0) => 'Fizz'
+        x if (x % 5 == 0) => 'Buzz'
+        _ => string(n)
+    }
+}
+
+function isPalindrome(text: string): boolean {
+    immut lower = text.lower()
+    mut left = 0
+    mut right = lower.length() - 1
+
+    while (left < right) {
+        if (lower[left] != lower[right]) { return false }
+
+        left += 1
+        right -= 1
+    }
+
+    return true
+}
+
+test 'fizzBuzz gives the number' {
+    assert(fizzBuzz(1) == '1')
+    assert(fizzBuzz(7) == '7')
+}
+
+test 'fizzBuzz gives Fizz, Buzz and FizzBuzz' {
+    assert(fizzBuzz(9) == 'Fizz')
+    assert(fizzBuzz(10) == 'Buzz')
+    assert(fizzBuzz(30) == 'FizzBuzz')
+}
+
+test 'palindromes' {
+    assert(isPalindrome('racecar'))
+    assert(isPalindrome('Ana'), 'case is ignored')
+    assert(isPalindrome(''), 'the empty text is a palindrome')
+}
+
+test 'not palindromes' {
+    assert(not isPalindrome('koji'))
+}

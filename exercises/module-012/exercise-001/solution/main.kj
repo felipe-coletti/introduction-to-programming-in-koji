@@ -1,0 +1,21 @@
+type Book = {
+    title: string
+    author: string
+    year: int
+}
+
+immut book: Book = {
+    title: 'Dom Casmurro',
+    author: 'Machado de Assis',
+    year: 1899
+}
+
+print(book.title)
+print(`${book.title} by ${book.author} (${book.year})`)
+
+mut copy = book
+
+copy.year = 1900
+
+print(book.year, copy.year)
+print(book)

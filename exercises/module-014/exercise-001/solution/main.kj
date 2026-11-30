@@ -1,0 +1,40 @@
+import file
+
+function writeNotes(path: string): Result[void, file.FileError] {
+    immut out = file.open(path, file.Write)?
+
+    out.write('first line\n')?
+
+    return Ok()
+}
+
+function appendNote(path: string, text: string): Result[void, file.FileError] {
+    immut out = file.open(path, file.Append)?
+
+    out.write(text)?
+
+    return Ok()
+}
+
+function readNotes(path: string): Result[string, file.FileError] {
+    immut f = file.open(path, file.Read)?
+
+    return f.read()
+}
+
+// At the top level, `?` stops the program with the error.
+writeNotes('notes.txt')?
+appendNote('notes.txt', 'second line\n')?
+
+match (readNotes('notes.txt')) {
+    Ok(content) => print(content.trim())
+    Err(error) => print(error)
+}
+
+match (readNotes('missing.txt')) {
+    Ok(content) => print(content)
+    Err(NotFound(path)) => print(`${path} does not exist`)
+    Err(error) => print(error)
+}
+
+file.remove('notes.txt')?

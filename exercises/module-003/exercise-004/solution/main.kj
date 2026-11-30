@@ -1,0 +1,8 @@
+immut age = 20
+immut hasTicket = false
+immut isMember = true
+
+print('can enter:', age >= 18 and hasTicket)
+print('gets a discount:', isMember or age < 12)
+print('needs a ticket:', not hasTicket)
+print('adult member:', age >= 18 and isMember)

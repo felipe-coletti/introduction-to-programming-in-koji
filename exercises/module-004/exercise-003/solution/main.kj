@@ -1,0 +1,28 @@
+type TrafficLight = {
+    Red
+    Yellow
+    Green
+}
+
+function action(light: TrafficLight): string {
+    match (light) {
+        Red => 'stop'
+        Yellow => 'slow down'
+        Green => 'go'
+    }
+}
+
+function next(light: TrafficLight): TrafficLight {
+    match (light) {
+        Red => Green
+        Green => Yellow
+        Yellow => Red
+    }
+}
+
+immut start: TrafficLight = Red
+
+print(`${Red}: ${action(Red)}`)
+print(`${Yellow}: ${action(Yellow)}`)
+print(`${Green}: ${action(Green)}`)
+print(start, '->', next(start), '->', next(next(start)), '->', next(next(next(start))))

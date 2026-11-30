@@ -1,0 +1,32 @@
+type AgeError = {
+    NotANumber(error: ParseError)
+    Negative(age: int)
+    TooOld(age: int)
+}
+
+function parseAge(text: string): Result[int, AgeError] {
+    immut age = int(text)?
+
+    if (age < 0) { return Err(Negative(age)) }
+
+    if (age > 150) { return Err(TooOld(age)) }
+
+    return Ok(age)
+}
+
+function canVote(text: string): Result[boolean, AgeError] {
+    immut age = parseAge(text)?
+
+    return Ok(age >= 16)
+}
+
+for text in ['30', '12', 'abc', '-1', '200'] {
+    immut message = match (canVote(text)) {
+        Ok(allowed) => if (allowed) { 'can vote' } else { 'cannot vote yet' }
+        Err(NotANumber(error)) => `invalid: ${error}`
+        Err(Negative(age)) => `invalid: ${age} is negative`
+        Err(TooOld(age)) => `invalid: ${age} is too old`
+    }
+
+    print(`${text}: ${message}`)
+}

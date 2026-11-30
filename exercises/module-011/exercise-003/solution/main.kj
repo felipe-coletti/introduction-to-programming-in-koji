@@ -1,0 +1,21 @@
+function sumTexts(a: string, b: string): Result[int, ParseError] {
+    immut first = int(a)?
+    immut second = int(b)?
+
+    return Ok(first + second)
+}
+
+function firstEven(numbers: int[]): Option[int] {
+    return numbers.find((n) => n % 2 == 0)
+}
+
+function halfOfFirstEven(numbers: int[]): Option[int] {
+    immut even = firstEven(numbers)?
+
+    return Some(even / 2)
+}
+
+print(sumTexts('20', '22'))
+print(sumTexts('20', 'x'))
+print(halfOfFirstEven([3, 8, 5]))
+print(halfOfFirstEven([1, 3]))

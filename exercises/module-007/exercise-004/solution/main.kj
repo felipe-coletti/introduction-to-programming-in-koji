@@ -1,0 +1,45 @@
+/*
+fibonacciRecursive(n) calls itself twice, so the same values are computed again and again: the number
+of calls grows exponentially with n. fibonacciIterative computes each value once, in n steps.
+*/
+
+function sumToRecursive(n: int): int {
+    if (n == 0) { return 0 }
+
+    return n + sumToRecursive(n - 1)
+}
+
+function sumToIterative(n: int): int {
+    mut total = 0
+
+    for i in range(1, n + 1) {
+        total += i
+    }
+
+    return total
+}
+
+function fibonacciRecursive(n: int): int {
+    if (n < 2) { return n }
+
+    return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2)
+}
+
+function fibonacciIterative(n: int): int {
+    mut previous = 0
+    mut current = 1
+
+    for i in range(n) {
+        immut next = previous + current
+
+        previous = current
+        current = next
+    }
+
+    return previous
+}
+
+print(`recursive sum 1..100: ${sumToRecursive(100)}`)
+print(`iterative sum 1..100: ${sumToIterative(100)}`)
+print(`recursive fibonacci(25): ${fibonacciRecursive(25)}`)
+print(`iterative fibonacci(50): ${fibonacciIterative(50)}`)

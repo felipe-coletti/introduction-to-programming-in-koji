@@ -1,0 +1,45 @@
+function hasCycle(next: int[], start: int): boolean {
+    mut slow = start
+    mut fast = start
+
+    while (true) {
+        if (fast == -1) { return false }
+
+        immut step = next[fast]
+
+        if (step == -1) { return false }
+
+        fast = next[step]
+        slow = next[slow]
+
+        if (fast == slow) { return true }
+    }
+
+    return false
+}
+
+function middle(next: int[], start: int): int {
+    mut slow = start
+    mut fast = start
+
+    while (true) {
+        immut step = next[fast]
+
+        if (step == -1) { return slow }
+
+        if (next[step] == -1) { return slow }
+
+        fast = next[step]
+        slow = next[slow]
+    }
+
+    return slow
+}
+
+immut straight = [1, 2, 3, -1]
+immut looped = [1, 2, 3, 1]
+immut five = [1, 2, 3, 4, -1]
+
+print(`${straight} has a cycle: ${hasCycle(straight, 0)}`)
+print(`${looped} has a cycle: ${hasCycle(looped, 0)}`)
+print(`middle of ${five}: ${middle(five, 0)}`)

@@ -1,0 +1,18 @@
+immut words = 'the cat and the dog and the bird'.split(' ')
+mut counts: Map[string, int] = [:]
+
+for word in words {
+    if (word in counts) {
+        counts[word] += 1
+    } else {
+        counts[word] = 1
+    }
+}
+
+for word in counts {
+    print(`${word}: ${counts[word]}`)
+}
+
+print(counts.remove('cat'))
+print(counts.remove('fish'))
+print(counts.keys())

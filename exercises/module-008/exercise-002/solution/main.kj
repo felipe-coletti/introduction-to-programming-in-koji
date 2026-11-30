@@ -1,0 +1,21 @@
+mut queue = ['Ana', 'Bia']
+
+queue.push('Caio')
+queue.insert(0, 'Duda')
+
+print(queue)
+print(queue.pop())
+print(queue.removeAt(0))
+print(queue)
+
+immut backup = queue
+
+queue[0] = 'Eva'
+
+print(queue, backup)
+
+mut numbers = [5, 3, 8, 1]
+
+numbers.sort()
+
+print(numbers)

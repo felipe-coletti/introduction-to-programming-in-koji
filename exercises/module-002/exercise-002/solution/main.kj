@@ -1,0 +1,9 @@
+immut name: string = 'Ana'
+immut age: int = 30
+immut height: decimal = 1.68
+immut isStudent: boolean = false
+
+print(`Name: ${name}`)
+print(`Age: ${age}`)
+print(`Height: ${height}`)
+print(`Student: ${isStudent}`)

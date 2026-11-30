@@ -1,0 +1,12 @@
+function ticketPrice(age: int, isStudent: boolean): decimal {
+    match (age) {
+        a if (a < 12) => 10.0
+        a if (a >= 65) => 12.5
+        _ => if (isStudent) { 10.0 } else { 20.0 }
+    }
+}
+
+print(`age 8: ${ticketPrice(8, false)}`)
+print(`age 30: ${ticketPrice(30, false)}`)
+print(`age 30, student: ${ticketPrice(30, true)}`)
+print(`age 70: ${ticketPrice(70, false)}`)

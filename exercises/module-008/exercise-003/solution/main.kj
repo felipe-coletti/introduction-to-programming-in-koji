@@ -1,0 +1,10 @@
+immut capitals: Map[string, string] = ['Brazil': 'Brasília', 'Japan': 'Tokyo', 'France': 'Paris']
+
+print(capitals['Japan'])
+print(capitals.get('Peru'))
+print('France' in capitals)
+print(capitals.length())
+
+for country in capitals {
+    print(`${country}: ${capitals[country]}`)
+}

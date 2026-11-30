@@ -1,0 +1,23 @@
+/*
+A task's function captures a read-only copy of the variables around it, so `visits += 1` inside a
+task is a compile error ("cannot modify 'visits' here"). Even if it were allowed, each task would only
+change its own copy. A Shared value is the same value for every task.
+*/
+
+import task
+
+immut visits = task.shared(0)
+immut balance = task.shared(100.0)
+
+task.group((tasks) => {
+    for i in range(100) {
+        tasks.spawn(() => visits.update((n) => n + 1))
+    }
+
+    for i in range(10) {
+        tasks.spawn(() => balance.update((amount) => amount + 10.5))
+    }
+})
+
+print(`visits: ${visits.get()}`)
+print(`balance: ${balance.get()}`)

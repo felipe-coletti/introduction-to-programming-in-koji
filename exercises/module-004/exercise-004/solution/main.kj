@@ -1,0 +1,18 @@
+type Shape = {
+    Circle(radius: decimal)
+    Rectangle(width: decimal, height: decimal)
+}
+
+function describe(shape: Option[Shape]): string {
+    match (shape) {
+        Some(Circle(radius)) => `circle with radius ${radius}`
+        Some(Rectangle(width, height)) if (width == height) => `square with side ${width}`
+        Some(Rectangle(width, height)) => `rectangle ${width}x${height}`
+        None => 'no shape'
+    }
+}
+
+print(describe(Some(Circle(2.0))))
+print(describe(Some(Rectangle(3.0, 3.0))))
+print(describe(Some(Rectangle(2.0, 5.0))))
+print(describe(None))

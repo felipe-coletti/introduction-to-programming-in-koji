@@ -1,0 +1,13 @@
+immut fruits = ['apple', 'banana', 'cherry']
+
+for fruit in fruits {
+    print(fruit)
+}
+
+for i in range(fruits.length()) {
+    print(`${i + 1}. ${fruits[i]}`)
+}
+
+for c in 'Koji' {
+    print(c)
+}

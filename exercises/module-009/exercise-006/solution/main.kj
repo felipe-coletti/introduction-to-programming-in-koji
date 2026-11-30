@@ -1,0 +1,60 @@
+/*
+Selection sort makes at most n - 1 swaps, while bubble sort makes one swap for each pair out of order
+(up to n * (n - 1) / 2). When swapping is expensive, selection sort does less of it.
+*/
+
+function bubbleSortSwaps(mut items: int[]): int {
+    mut swaps = 0
+
+    for pass in range(items.length()) {
+        for j in range(items.length() - 1 - pass) {
+            if (items[j] > items[j + 1]) {
+                immut temporary = items[j]
+
+                items[j] = items[j + 1]
+                items[j + 1] = temporary
+                swaps += 1
+            }
+        }
+    }
+
+    return swaps
+}
+
+function selectionSortSwaps(mut items: int[]): int {
+    mut swaps = 0
+
+    for i in range(items.length()) {
+        mut smallest = i
+
+        for j in range(i + 1, items.length()) {
+            if (items[j] < items[smallest]) {
+                smallest = j
+            }
+        }
+
+        if (smallest != i) {
+            immut temporary = items[i]
+
+            items[i] = items[smallest]
+            items[smallest] = temporary
+            swaps += 1
+        }
+    }
+
+    return swaps
+}
+
+function compare(items: int[]) {
+    mut forBubble = items
+    mut forSelection = items
+
+    immut bubble = bubbleSortSwaps(mut forBubble)
+    immut selection = selectionSortSwaps(mut forSelection)
+
+    print(`${items}: bubble ${bubble}, selection ${selection}`)
+}
+
+compare([5, 2, 9, 1, 5, 6])
+compare([1, 2, 3, 4, 5, 6])
+compare([6, 5, 4, 3, 2, 1])

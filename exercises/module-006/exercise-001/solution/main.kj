@@ -1,0 +1,12 @@
+function printLine() {
+    print('----------')
+}
+
+function sayHello() {
+    print('Hello from a function!')
+}
+
+printLine()
+sayHello()
+sayHello()
+printLine()

@@ -1,0 +1,63 @@
+// Challenge: place 4 queens on a 4x4 board so that none attacks another.
+// queens[row] is the column of the queen in that row.
+
+function isSafe(queens: int[], column: int): boolean {
+    immut row = queens.length()
+
+    for other in range(row) {
+        immut otherColumn = queens[other]
+
+        if (otherColumn == column) { return false }
+
+        if (row - other == column - otherColumn) { return false }
+
+        if (row - other == otherColumn - column) { return false }
+    }
+
+    return true
+}
+
+function placeQueens(size: int, mut queens: int[], mut solutions: int[][]) {
+    if (queens.length() == size) {
+        solutions.push(queens)
+
+        return
+    }
+
+    for column in range(size) {
+        if (not isSafe(queens, column)) { continue }
+
+        // Choose.
+        queens.push(column)
+
+        // Explore.
+        placeQueens(size, mut queens, mut solutions)
+
+        // Undo.
+        queens.pop()
+    }
+}
+
+function show(queens: int[]) {
+    for column in queens {
+        mut line = ''
+
+        for i in range(queens.length()) {
+            line += if (i == column) { 'Q ' } else { '. ' }
+        }
+
+        print(line.trim())
+    }
+}
+
+mut queens: int[] = []
+mut solutions: int[][] = []
+
+placeQueens(4, mut queens, mut solutions)
+
+for solution in solutions {
+    show(solution)
+    print('')
+}
+
+print(`${solutions.length()} solutions`)

@@ -1,0 +1,11 @@
+/*
+Money uses decimal: 0.1 is exactly one tenth, so sums of prices are exact. A float is binary,
+and most fractions written in base 10 have no exact value in it.
+*/
+
+print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(float(0.1) + float(0.2) == float(0.3))
+print(decimal(float(0.1) + float(0.2)))
+print(19.99 * 3)
+print(decimal(1) / 3)

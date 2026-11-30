@@ -1,0 +1,52 @@
+type Address = {
+    street: string
+    city: string
+}
+
+type Contact = {
+    email: string
+    phone: Option[string]
+}
+
+type Person = {
+    name: string
+    address: Address
+    contact: Contact
+}
+
+type Employee = Person & {
+    role: string
+}
+
+function card(employee: Employee): string[] {
+    mut lines = [
+        `${employee.name} - ${employee.role}`,
+        `${employee.address.street} - ${employee.address.city}`,
+        employee.contact.email
+    ]
+
+    match (employee.contact.phone) {
+        Some(phone) => lines.push(phone)
+        None => {}
+    }
+
+    return lines
+}
+
+immut ana: Employee = {
+    name: 'Ana Souza',
+    address: { street: 'Rua das Flores, 10', city: 'São Paulo' },
+    contact: { email: 'ana@example.com', phone: Some('+55 11 99999-0000') },
+    role: 'Developer'
+}
+
+immut bruno: Employee = {
+    name: 'Bruno Lima',
+    address: { street: 'Av. Atlântica, 500', city: 'Rio de Janeiro' },
+    contact: { email: 'bruno@example.com', phone: None },
+    role: 'Designer'
+}
+
+print(card(ana).join('\n'))
+print('')
+print(card(bruno).join('\n'))

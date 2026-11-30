@@ -1,0 +1,16 @@
+mut visits = 0
+
+function visit(page: string) {
+    immut message = `visiting ${page}`
+
+    visits += 1
+
+    print(message)
+}
+
+visit('home')
+visit('about')
+
+print(`total visits: ${visits}`)
+
+// print(message) // Error! undefined variable 'message': it belongs to 'visit'

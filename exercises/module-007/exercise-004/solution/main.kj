@@ -29,7 +29,7 @@ function fibonacciIterative(n: int): int {
     mut previous = 0
     mut current = 1
 
-    for i in range(n) {
+    for _ in range(n) {
         immut next = previous + current
 
         previous = current

@@ -1,15 +1,14 @@
-mut visits = 0
-
-function visit(page: string) {
+function visit(page: string, visits: int): int {
     immut message = `visiting ${page}`
 
-    visits += 1
-
     print(message)
+
+    return visits + 1
 }
 
-visit('home')
-visit('about')
+mut visits = 0
+visits = visit('home', visits)
+visits = visit('about', visits)
 
 print(`total visits: ${visits}`)
 

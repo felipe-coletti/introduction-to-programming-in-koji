@@ -10,11 +10,11 @@ immut visits = task.shared(0)
 immut balance = task.shared(100.0)
 
 task.group((tasks) => {
-    for i in range(100) {
+    for _ in range(100) {
         tasks.spawn(() => visits.update((n) => n + 1))
     }
 
-    for i in range(10) {
+    for _ in range(10) {
         tasks.spawn(() => balance.update((amount) => amount + 10.5))
     }
 })

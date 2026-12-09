@@ -16,4 +16,4 @@ Expected output:
 0 1 1 2 3 5 8 13 21 34
 ```
 
-Then, try `fibonacci(30)` and `fibonacci(45)`. The first is instant, the second takes several seconds. Why? (Count how many times `fibonacci(2)` is called, with a top-level `mut` counter.)
+Then, try `fibonacci(30)` and `fibonacci(45)`. The first is instant, the second takes several seconds. Why? (Draw the calls of `fibonacci(6)` as a tree, and count how many times `fibonacci(2)` is called.)

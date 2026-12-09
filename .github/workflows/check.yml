@@ -1,0 +1,42 @@
+# Checks the exercises with the last release of Koji: every solution builds, and gives the output
+# its README expects (tools/check.kj). It runs for each push and pull request, and every day, so
+# that a release that breaks an exercise shows up by the next day.
+name: Check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exercises:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The last release of Koji
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The last release, previews included (gh release view leaves them out).
+          tag=$(gh release list --repo koji-language/koji --limit 1 --json tagName --jq '.[0].tagName')
+          echo "Koji $tag"
+          gh release download "$tag" --repo koji-language/koji --pattern "koji-*-linux-x64.tar.gz" --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/koji-*-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/koji-${tag#v}-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Formatted
+        run: kojic fmt --check exercises tools
+
+      - name: The exercises
+        run: kojic run tools/check.kj

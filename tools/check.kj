@@ -1,0 +1,192 @@
+// Checks every exercise with the compiler on the PATH (or KOJIC), from the root of the repository:
+//
+//     kojic run tools/check.kj
+//
+// Each solution must build, and an exercise whose README has an expected output must give it: the
+// output of `solution/main.kj`, or of the `kojic test` command the README shows. The README says
+// how loosely to compare: "(the time varies)" ignores the times of the tests, "(the order may
+// ...)" the order of the lines, and a line `...` in the expected output stands for any lines.
+
+import file
+import path
+import system
+
+immut kojic = match (system.env('KOJIC')) {
+    Some(given) => given
+    None => 'kojic'
+}
+
+// What one exercise gave: nothing when it is as its README says, or what went wrong.
+function checked(exercise: string): Option[string] {
+    immut solution = path.join(exercise, 'solution')
+    immut readme = textOf(path.join(exercise, 'README.md'))
+    immut sources = match (file.list(solution)) {
+        Ok(names) => names.filter((name) => name.endsWith('.kj'))
+        Err(error) => return Some(`cannot list ${solution}: ${error}`)
+    }
+
+    for source in sources {
+        immut built = ran(solution, kojic, ['build', source, '-o', '/dev/null'])
+
+        if (built.status != 0) { return Some(`${source} does not build:\n${built.stderr}`) }
+    }
+
+    immut expected = match (expectedOutput(readme)) {
+        Some(found) => found
+        None => return None
+    }
+
+    immut output = match (testCommand(readme)) {
+        Some(tested) => ran(solution, kojic, ['test', tested])
+        None => ran(solution, kojic, ['run', 'main.kj'])
+    }
+    immut timesVary = readme.indexOf('(the time varies)') != None
+    immut orderVaries = readme.indexOf('(the order may') != None
+    immut wanted = linesOf(expected, timesVary)
+    immut got = linesOf(output.stdout, timesVary)
+
+    if (orderVaries) {
+        mut sortedWanted = wanted
+        mut sortedGot = got
+        sortedWanted.sort()
+        sortedGot.sort()
+
+        if (sortedWanted == sortedGot) { return None }
+    }
+
+    if (not orderVaries and matches(wanted, 0, got, 0)) { return None }
+
+    return Some(`expected:\n${expected}\ngot:\n${output.stdout}${output.stderr}`)
+}
+
+// The text of a file (empty when it cannot be read).
+function textOf(where: string): string {
+    match (file.open(where, file.Read)) {
+        Ok(opened) => match (opened.read()) {
+            Ok(text) => return text
+            Err(_) => return ''
+        }
+        Err(_) => return ''
+    }
+}
+
+// The block of code after the line "Expected output" of a README.
+function expectedOutput(readme: string): Option[string] {
+    mut seen = false
+    mut inside = false
+    mut lines: string[] = []
+
+    for line in readme.split('\n') {
+        if (not seen and line.startsWith('Expected output')) {
+            seen = true
+            continue
+        }
+
+        if (seen and not inside and line.startsWith('```')) {
+            inside = true
+            continue
+        }
+
+        if (inside and line.startsWith('```')) { return Some(lines.join('\n')) }
+
+        if (inside) { lines.push(line) }
+    }
+
+    return None
+}
+
+// The file of the `kojic test` command a README shows, if it shows one.
+function testCommand(readme: string): Option[string] {
+    for line in readme.split('\n') {
+        if (line.startsWith('kojic test ')) { return Some(line.replace('kojic test ', '').trim()) }
+    }
+
+    return None
+}
+
+// The lines of an output, without the empty ones at its ends, and without the time of the tests
+// (`(0.05 s)`) when it varies.
+function linesOf(text: string, timesVary: boolean): string[] {
+    mut lines: string[] = []
+
+    for line in text.trim().split('\n') {
+        if (timesVary and line.endsWith(' s)')) {
+            lines.push(line.split(' (')[0])
+            continue
+        }
+
+        lines.push(line)
+    }
+
+    return lines
+}
+
+// Whether the lines got from `g` on are the lines wanted from `w` on, where a wanted `...` stands
+// for any lines.
+function matches(wanted: string[], w: int, got: string[], g: int): boolean {
+    if (w == wanted.length()) { return g == got.length() }
+
+    if (wanted[w] == '...') {
+        for start in range(g, got.length() + 1) {
+            if (matches(wanted, w + 1, got, start)) { return true }
+        }
+
+        return false
+    }
+
+    return g < got.length() and wanted[w] == got[g] and matches(wanted, w + 1, got, g + 1)
+}
+
+// A command run in a directory, with no input.
+function ran(directory: string, program: string, args: string[]): system.Output {
+    immut command: system.Command = { program: program, args: args, input: '', directory: directory, environment: [:], cleared: false }
+
+    match (command.output()) {
+        Ok(output) => return output
+        Err(error) => {
+            immut failed: system.Output = { status: -1, stdout: '', stderr: `cannot run ${program}: ${error}` }
+            return failed
+        }
+    }
+}
+
+// The exercises, in order.
+function exercises(): string[] {
+    mut found: string[] = []
+    mut modules = match (file.list('exercises')) {
+        Ok(names) => names
+        Err(error) => panic(`cannot list exercises: ${error} (run it from the root of the repository)`)
+    }
+    modules.sort()
+
+    for module in modules {
+        mut inside = match (file.list(path.join('exercises', module))) {
+            Ok(names) => names
+            Err(_) => []
+        }
+        inside.sort()
+
+        for exercise in inside {
+            found.push(path.join(path.join('exercises', module), exercise))
+        }
+    }
+
+    return found
+}
+
+mut failed = 0
+immut all = exercises()
+
+for exercise in all {
+    match (checked(exercise)) {
+        None => print(`ok    ${exercise}`)
+        Some(problem) => {
+            failed += 1
+            print(`FAIL  ${exercise}\n${problem}`)
+        }
+    }
+}
+
+print(`\n${all.length() - failed} passed, ${failed} failed`)
+
+if (failed > 0) { system.exit(1) }

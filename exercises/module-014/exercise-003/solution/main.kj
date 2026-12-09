@@ -5,7 +5,7 @@ match (http.get('https://example.com')) {
         print(`status: ${response.status}`)
 
         match (response.headers.get('content-type')) {
-            Some(kind) => print(`content-type: ${kind}`)
+            Some(kind) => print(`html: ${kind.startsWith('text/html')}`)
             None => print('no content-type')
         }
 

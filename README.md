@@ -8,6 +8,12 @@ Exercises to learn programming with [Koji](https://github.com/koji-language/koji
 
 Each exercise has a `README.md` with the statement and the expected output, and a `solution` folder.
 
+Every solution is checked with the last release of Koji, each day and for each change: it must build and give the output its exercise expects. To check them yourself, with `kojic` on the `PATH`:
+
+```sh
+kojic run tools/check.kj
+```
+
 ## Module 1 - First Program
 
 - Exercise 1 - [Hello, world!](exercises/module-001/exercise-001)

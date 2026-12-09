@@ -4,7 +4,7 @@
 
 Write a program that:
 
-- Requests `https://example.com` and prints the status, the `content-type` header (with `headers.get`) and whether the body contains `Example Domain`.
+- Requests `https://example.com` and prints the status, whether the response is HTML (its `content-type` header, from `headers.get`, starts with `text/html`: a server may add more, as `; charset=utf-8`) and whether the body contains `Example Domain`.
 - Handles the errors `ConnectionFailed` and `Tls` with messages of your own.
 - Requests `not a url` and handles `InvalidUrl`.
 
@@ -12,7 +12,7 @@ Expected output (with network access):
 
 ```
 status: 200
-content-type: text/html
+html: true
 has title: true
 invalid URL: not a url
 ```

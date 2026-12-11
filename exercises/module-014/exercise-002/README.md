@@ -1,6 +1,6 @@
 # Exercise 2 - JSON: parse and serialization
 
-`json.parse(text)` gives a `Result[Json, JsonError]`. `Json` is a sum type (`Null`, `Bool`, `Int`, `Decimal`, `String`, `Array`, `Object`), so every kind of value is handled explicitly. `json.get`, `json.asString` and `json.asInt` return `Option`s, which combine well with `?`.
+`json.parse(text)` gives a `Result[Json, JsonError]`. `Json` is a sum type (`Null`, `Boolean`, `Int`, `Decimal`, `String`, `Array`, `Object`), so every kind of value is handled explicitly. `json.get`, `json.asString` and `json.asInt` return `Option`s, which combine well with `?`.
 
 Write a program that:
 

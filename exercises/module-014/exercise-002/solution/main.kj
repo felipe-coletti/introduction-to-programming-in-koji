@@ -33,7 +33,7 @@ match (json.parse(text)) {
 
 immut fields: json.JsonObject = [
     'name': json.String('Bia'),
-    'active': json.Bool(true),
+    'active': json.Boolean(true),
     'score': json.Decimal(9.5)
 ]
 

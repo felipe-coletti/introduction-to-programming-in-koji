@@ -141,7 +141,7 @@ function matches(wanted: string[], w: int, got: string[], g: int): boolean {
 function ran(directory: string, program: string, args: string[]): system.Output {
     immut command: system.Command = { program: program, args: args, input: '', directory: directory, environment: [:], cleared: false }
 
-    match (command.output()) {
+    match (command.capture()) {
         Ok(output) => return output
         Err(error) => {
             immut failed: system.Output = { status: -1, stdout: '', stderr: `cannot run ${program}: ${error}` }

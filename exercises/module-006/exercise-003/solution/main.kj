@@ -12,4 +12,4 @@ visits = visit('about', visits)
 
 print(`total visits: ${visits}`)
 
-# print(message) // Error! undefined variable 'message': it belongs to 'visit'
+# print(message) # Error! undefined variable 'message': it belongs to 'visit'

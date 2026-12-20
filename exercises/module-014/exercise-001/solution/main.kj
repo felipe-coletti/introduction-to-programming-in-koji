@@ -22,7 +22,7 @@ function readNotes(path: string): Result[string, file.FileError] {
     return f.read()
 }
 
-// At the top level, `?` stops the program with the error.
+# At the top level, `?` stops the program with the error.
 writeNotes('notes.txt')?
 appendNote('notes.txt', 'second line\n')?
 

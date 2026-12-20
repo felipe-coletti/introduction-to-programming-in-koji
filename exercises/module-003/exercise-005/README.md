@@ -1,6 +1,10 @@
 # Exercise 5 - Precedence and parentheses
 
-Operators have a precedence: `*`, `/` and `%` come before `+` and `-`, arithmetic comes before comparisons, and comparisons come before `and` and `or`. Operators of the same precedence are applied from left to right. Parentheses change the order.
+Operators have a precedence: `**` and `//` come before `*`, `/` and `%`,
+which come before `+` and `-`. Arithmetic comes before comparisons,
+and comparisons come before `and` and `or`. Operators of the same precedence
+are applied from left to right, except `**` and `//`, which are applied
+from right to left. Parentheses change the order.
 
 Write a program that prints:
 

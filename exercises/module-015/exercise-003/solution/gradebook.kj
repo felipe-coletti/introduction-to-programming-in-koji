@@ -2,13 +2,13 @@ import file
 import json
 import math
 
-// A student and the grades they got, from 0 to 10.
+# A student and the grades they got, from 0 to 10.
 export type Student = {
     name: string
     grades: decimal[]
 }
 
-// The data of the file: the average a student needs to pass, and the students.
+# The data of the file: the average a student needs to pass, and the students.
 export type Gradebook = {
     passingAverage: decimal
     students: Student[]
@@ -20,14 +20,14 @@ export type Status = {
     NoGrades
 }
 
-// One line of the report.
+# One line of the report.
 export type ReportLine = {
     name: string
     average: Option[decimal]
     status: Status
 }
 
-// Everything that can go wrong while loading a gradebook.
+# Everything that can go wrong while loading a gradebook.
 export type GradebookError = {
     File(error: file.FileError)
     Json(error: json.JsonError)
@@ -57,7 +57,7 @@ function GradebookError.display(self): string {
     }
 }
 
-// The average of the grades, or None when there are none.
+# The average of the grades, or None when there are none.
 export function average(grades: decimal[]): Option[decimal] {
     if (grades.length() == 0) { return None }
 
@@ -74,12 +74,12 @@ export function statusOf(average: Option[decimal], passing: decimal): Status {
     }
 }
 
-// The value rounded to one decimal place.
+# The value rounded to one decimal place.
 export function roundTo1(value: decimal): decimal {
     return decimal(math.round(value * 10)) / 10
 }
 
-// The value of an Option, or an InvalidFormat error with the message.
+# The value of an Option, or an InvalidFormat error with the message.
 function required[T](value: Option[T], message: string): Result[T, GradebookError] {
     return match (value) {
         Some(found) => Ok(found)
@@ -108,7 +108,7 @@ function parseStudent(item: json.Json): Result[Student, GradebookError] {
     return Ok({ name: name, grades: grades })
 }
 
-// Reads the JSON text of a gradebook, checking every field.
+# Reads the JSON text of a gradebook, checking every field.
 export function parseGradebook(text: string): Result[Gradebook, GradebookError] {
     immut data = json.parse(text)?
     immut passingValue = required(json.get(data, 'passingAverage'), "missing 'passingAverage'")?
@@ -124,7 +124,7 @@ export function parseGradebook(text: string): Result[Gradebook, GradebookError] 
     return Ok({ passingAverage: passing, students: students })
 }
 
-// Reads the file at `path` and parses it.
+# Reads the file at `path` and parses it.
 export function loadGradebook(path: string): Result[Gradebook, GradebookError] {
     immut f = file.open(path, file.Read)?
     immut text = f.read()?
@@ -132,7 +132,7 @@ export function loadGradebook(path: string): Result[Gradebook, GradebookError] {
     return parseGradebook(text)
 }
 
-// The value used to sort the report: students without grades go last.
+# The value used to sort the report: students without grades go last.
 function sortKey(line: ReportLine): decimal {
     return match (line.average) {
         Some(value) => value
@@ -140,7 +140,7 @@ function sortKey(line: ReportLine): decimal {
     }
 }
 
-// One line per student, from the highest average to the lowest.
+# One line per student, from the highest average to the lowest.
 export function report(book: Gradebook): ReportLine[] {
     mut lines: ReportLine[] = []
 

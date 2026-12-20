@@ -1,7 +1,5 @@
-/*
-With references, `copy` and `a` would be the same list: changing one would change the other, and
-`withItem` would also change `original`. In Koji each variable has its own value.
-*/
+# With references, `copy` and `a` would be the same list: changing one would change the other, and
+# `withItem` would also change `original`. In Koji each variable has its own value.
 
 function withItem(items: string[], item: string): string[] {
     mut copy = items

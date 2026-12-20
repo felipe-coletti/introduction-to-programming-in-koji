@@ -1,5 +1,5 @@
-// Challenge: place 4 queens on a 4x4 board so that none attacks another.
-// queens[row] is the column of the queen in that row.
+# Challenge: place 4 queens on a 4x4 board so that none attacks another.
+# queens[row] is the column of the queen in that row.
 
 function isSafe(queens: int[], column: int): boolean {
     immut row = queens.length()
@@ -27,13 +27,13 @@ function placeQueens(size: int, mut queens: int[], mut solutions: int[][]) {
     for column in range(size) {
         if (not isSafe(queens, column)) { continue }
 
-        // Choose.
+        # Choose.
         queens.push(column)
 
-        // Explore.
+        # Explore.
         placeQueens(size, mut queens, mut solutions)
 
-        // Undo.
+        # Undo.
         queens.pop()
     }
 }

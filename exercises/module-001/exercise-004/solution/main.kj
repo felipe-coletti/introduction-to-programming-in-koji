@@ -1,8 +1,8 @@
-// One call per line.
+# One call per line.
 print('Roses are red,')
 print('Koji is new,')
 print('Its types are strong,')
 print('And its errors are few.')
 
-// A single call, with line breaks inside the string.
+# A single call, with line breaks inside the string.
 print('Roses are red,\nKoji is new,\nIts types are strong,\nAnd its errors are few.')

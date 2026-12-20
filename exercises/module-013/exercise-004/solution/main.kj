@@ -1,8 +1,6 @@
-/*
-A task's function captures a read-only copy of the variables around it, so `visits += 1` inside a
-task is a compile error ("cannot modify 'visits' here"). Even if it were allowed, each task would only
-change its own copy. A Shared value is the same value for every task.
-*/
+# A task's function captures a read-only copy of the variables around it, so `visits += 1` inside a
+# task is a compile error ("cannot modify 'visits' here"). Even if it were allowed, each task would only
+# change its own copy. A Shared value is the same value for every task.
 
 import task
 

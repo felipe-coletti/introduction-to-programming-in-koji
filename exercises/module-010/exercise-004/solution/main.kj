@@ -8,15 +8,15 @@ function permute(items: string[], mut current: string[], mut used: boolean[], mu
     for i in range(items.length()) {
         if (used[i]) { continue }
 
-        // Choose.
+        # Choose.
         used[i] = true
 
         current.push(items[i])
 
-        // Explore.
+        # Explore.
         permute(items, mut current, mut used, mut results)
 
-        // Undo.
+        # Undo.
         current.pop()
 
         used[i] = false

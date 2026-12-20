@@ -1,7 +1,5 @@
-/*
-The two tasks sleep at the same time: while one waits, the other runs. The group ends when the
-slowest task ends, after 0.2 seconds, instead of 0.1 + 0.2.
-*/
+# The two tasks sleep at the same time: while one waits, the other runs. The group ends when the
+# slowest task ends, after 0.2 seconds, instead of 0.1 + 0.2.
 
 import task
 import time

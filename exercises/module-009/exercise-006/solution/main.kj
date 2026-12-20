@@ -1,7 +1,5 @@
-/*
-Selection sort makes at most n - 1 swaps, while bubble sort makes one swap for each pair out of order
-(up to n * (n - 1) / 2). When swapping is expensive, selection sort does less of it.
-*/
+# Selection sort makes at most n - 1 swaps, while bubble sort makes one swap for each pair out of order
+# (up to n * (n - 1) / 2). When swapping is expensive, selection sort does less of it.
 
 function bubbleSortSwaps(mut items: int[]): int {
     mut swaps = 0

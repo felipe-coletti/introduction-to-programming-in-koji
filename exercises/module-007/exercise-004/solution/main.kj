@@ -1,7 +1,5 @@
-/*
-fibonacciRecursive(n) calls itself twice, so the same values are computed again and again: the number
-of calls grows exponentially with n. fibonacciIterative computes each value once, in n steps.
-*/
+# fibonacciRecursive(n) calls itself twice, so the same values are computed again and again: the number
+# of calls grows exponentially with n. fibonacciIterative computes each value once, in n steps.
 
 function sumToRecursive(n: int): int {
     if (n == 0) { return 0 }

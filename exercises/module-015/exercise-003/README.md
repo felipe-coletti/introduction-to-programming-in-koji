@@ -11,10 +11,9 @@ Write `test` blocks that check at least:
 - that invalid JSON, a grade that is not a number, a missing field and a missing file are errors with the right variant, and never panics;
 - that the report is sorted, with the students without grades last.
 
-Run them from the folder of the solution:
+Run them from the folder of this exercise:
 
 ```sh
-cd solution
 kojic test gradebook.kj
 ```
 
@@ -24,8 +23,9 @@ Expected output (the time varies):
 ok    gradebook.kj: average of grades
 ok    gradebook.kj: no grades, no average
 ...
-10 passed, 0 failed (0.30 s)
 ```
+
+Every test must pass; the last line counts them (`10 passed, 0 failed` for the tests of the solution).
 
 Then refine: is any message unclear? Is any function too long? Change the code and run the tests again; they tell you whether something broke.
 

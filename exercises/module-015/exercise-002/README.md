@@ -6,10 +6,9 @@ Implement the gradebook designed in the previous exercise.
 - In `main.kj`, read the path from `system.args()` (default `students.json`), load the gradebook, and print the report. On an error, print it with `printError` and end with `system.exit(1)`.
 - Use `?` to propagate errors; the program must not panic on bad input.
 
-Run it from the folder of the solution:
+Run it from the folder of this exercise, where `students.json` is:
 
 ```sh
-cd solution
 kojic run main.kj
 ```
 

@@ -6,13 +6,27 @@
 
 Exercises to learn programming with [Koji](https://github.com/koji-language/koji), from the first program to a final project.
 
-Each exercise has a `README.md` with the statement and the expected output, and a `solution` folder.
+Each exercise has a `README.md` with the statement and the expected output, an empty file for your answer (`main.kj`, and `gradebook.kj` in the final project), and a `solution` folder.
 
-Every solution is checked with the last release of Koji, each day and for each change: it must build and give the output its exercise expects. To check them yourself, with `kojic` on the `PATH`:
+Every solution of the course is checked with the last release of Koji, each day and for each change: it must build and give the output its exercise expects. To check them yourself, with `kojic` on the `PATH`:
 
 ```sh
 kojic run tools/check.kj
 ```
+
+## Getting started
+
+1. Create your own repository from this one: **Use this template** at the top of this page, then **Create a new repository**. It has the exercises without the history of the course, and you need no fork.
+2. Install [Koji](https://github.com/koji-language/koji/releases), so that `kojic` is on the `PATH`, and clone your repository.
+3. Write the answer of each exercise in the file next to its `README.md`, and check your answers from the root of the repository:
+
+    ```sh
+    kojic run tools/check.kj answers
+    ```
+
+    An exercise whose files are still empty is to do; one that builds and gives the expected output passes. Each push to your repository checks them too, in its Actions.
+
+Try each exercise before you look at its solution: the solution is there to compare with, once you have your own.
 
 ## Module 1 - First Program
 

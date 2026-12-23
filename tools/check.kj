@@ -1,11 +1,14 @@
 # Checks every exercise with the compiler on the PATH (or KOJIC), from the root of the repository:
 #
-#     kojic run tools/check.kj
+#     kojic run tools/check.kj            # the solutions (`solution/` of each exercise)
+#     kojic run tools/check.kj answers    # your answers (the files next to each README)
 #
-# Each solution must build, and an exercise whose README has an expected output must give it: the
-# output of `solution/main.kj`, or of the `kojic test` command the README shows. The README says
-# how loosely to compare: "(the time varies)" ignores the times of the tests, "(the order may
-# ...)" the order of the lines, and a line `...` in the expected output stands for any lines.
+# Each program must build, and an exercise whose README has an expected output must give it: the
+# output of `main.kj`, or of the `kojic test` command the README shows (whose tests must all
+# pass). The README says how loosely to compare: "(the time varies)" ignores the times of the
+# tests, "(the order may ...)" the order of the lines, and a line `...` in the expected output
+# stands for any lines. With `answers`, an exercise whose files are all still empty is to do, not
+# a failure.
 
 import file
 import path
@@ -16,30 +19,49 @@ immut kojic = match (system.env('KOJIC')) {
     None => 'kojic'
 }
 
-# What one exercise gave: nothing when it is as its README says, or what went wrong.
-function checked(exercise: string): Option[string] {
-    immut solution = path.join(exercise, 'solution')
+# What is checked: the solutions, or the answers of the one who takes the course.
+immut answers = match (system.args().length()) {
+    0 => false
+    _ => system.args()[0] == 'answers'
+}
+
+# What one exercise gave.
+type Outcome = {
+    Passed
+    ToDo
+    Failed(problem: string)
+}
+
+# What one exercise gave: whether it is as its README says, still to do, or what went wrong.
+function checked(exercise: string): Outcome {
+    immut folder = if (answers) { exercise } else { path.join(exercise, 'solution') }
     immut readme = textOf(path.join(exercise, 'README.md'))
-    immut sources = match (file.list(solution)) {
+    immut sources = match (file.list(folder)) {
         Ok(names) => names.filter((name) => name.endsWith('.kj'))
-        Err(error) => return Some(`cannot list ${solution}: ${error}`)
+        Err(error) => return Failed(`cannot list ${folder}: ${error}`)
     }
 
-    for source in sources {
-        immut built = ran(solution, kojic, ['build', source, '-o', '/dev/null'])
+    if (answers and sources.all((source) => textOf(path.join(folder, source)).trim() == '')) { return ToDo }
 
-        if (built.status != 0) { return Some(`${source} does not build:\n${built.stderr}`) }
+    for source in sources {
+        immut built = ran(folder, kojic, ['build', source, '-o', '/dev/null'])
+
+        if (built.status != 0) { return Failed(`${source} does not build:\n${built.stderr}`) }
     }
 
     immut expected = match (expectedOutput(readme)) {
         Some(found) => found
-        None => return None
+        None => return Passed
     }
 
-    immut output = match (testCommand(readme)) {
-        Some(tested) => ran(solution, kojic, ['test', tested])
-        None => ran(solution, kojic, ['run', 'main.kj'])
+    immut tested = testCommand(readme)
+    immut output = match (tested) {
+        Some(tested) => ran(folder, kojic, ['test', tested])
+        None => ran(folder, kojic, ['run', 'main.kj'])
     }
+
+    if (tested != None and output.status != 0) { return Failed(`a test failed:\n${output.stdout}${output.stderr}`) }
+
     immut timesVary = readme.indexOf('(the time varies)') != None
     immut orderVaries = readme.indexOf('(the order may') != None
     immut wanted = linesOf(expected, timesVary)
@@ -51,12 +73,12 @@ function checked(exercise: string): Option[string] {
         sortedWanted.sort()
         sortedGot.sort()
 
-        if (sortedWanted == sortedGot) { return None }
+        if (sortedWanted == sortedGot) { return Passed }
     }
 
-    if (not orderVaries and matches(wanted, 0, got, 0)) { return None }
+    if (not orderVaries and matches(wanted, 0, got, 0)) { return Passed }
 
-    return Some(`expected:\n${expected}\ngot:\n${output.stdout}${output.stderr}`)
+    return Failed(`expected:\n${expected}\ngot:\n${output.stdout}${output.stderr}`)
 }
 
 # The text of a file (empty when it cannot be read).
@@ -174,19 +196,31 @@ function exercises(): string[] {
     return found
 }
 
+mut passed = 0
 mut failed = 0
-immut all = exercises()
+mut toDo = 0
 
-for exercise in all {
+for exercise in exercises() {
     match (checked(exercise)) {
-        None => print(`ok    ${exercise}`)
-        Some(problem) => {
+        Passed => {
+            passed += 1
+            print(`ok    ${exercise}`)
+        }
+        ToDo => {
+            toDo += 1
+            print(`to do ${exercise}`)
+        }
+        Failed(problem) => {
             failed += 1
             print(`FAIL  ${exercise}\n${problem}`)
         }
     }
 }
 
-print(`\n${all.length() - failed} passed, ${failed} failed`)
+if (answers) {
+    print(`\n${passed} passed, ${failed} failed, ${toDo} to do`)
+} else {
+    print(`\n${passed} passed, ${failed} failed`)
+}
 
 if (failed > 0) { system.exit(1) }

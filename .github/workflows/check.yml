@@ -1,6 +1,9 @@
-# Checks the exercises with the last release of Koji: every solution builds, and gives the output
-# its README expects (tools/check.kj). It runs for each push and pull request, and every day, so
-# that a release that breaks an exercise shows up by the next day.
+# Checks the exercises with the last release of Koji (tools/check.kj). In the repository of the
+# course: every solution builds and gives the output its README expects, for each push and pull
+# request, and every day, so that a release that breaks an exercise shows up by the next day. In a
+# repository made from it as a template: the answers of the one who takes the course, for each
+# push, and never on the schedule. The course is told apart by its name: if it is renamed or
+# transferred, change it in the two conditions below.
 name: Check
 
 on:
@@ -19,8 +22,11 @@ concurrency:
 
 jobs:
   exercises:
+    if: github.event_name != 'schedule' || github.repository == 'felipe-coletti/introduction-to-programming-in-koji'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      COURSE: ${{ github.repository == 'felipe-coletti/introduction-to-programming-in-koji' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -36,7 +42,13 @@ jobs:
           echo "$RUNNER_TEMP/koji-${tag#v}-linux-x64" >> "$GITHUB_PATH"
 
       - name: Formatted
+        if: env.COURSE == 'true'
         run: kojic fmt --check exercises tools
 
-      - name: The exercises
+      - name: The solutions
+        if: env.COURSE == 'true'
         run: kojic run tools/check.kj
+
+      - name: The answers
+        if: env.COURSE != 'true'
+        run: kojic run tools/check.kj answers
